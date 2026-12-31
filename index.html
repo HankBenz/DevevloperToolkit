@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer Toolkit</title>
+  <meta name="description" content="Encode, decode and change the case of text, offline.">
+  <meta name="theme-color" content="#e6f2ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1413" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 15l-9 9 9 9M31 15l9 9-9 9M27 11l-6 26"/></svg>
+      <h1>Developer Toolkit</h1>
+    </header>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="input">Input</label>
+        <label class="switch" title="Update the output as you type, using the selected tool">
+          Live <input type="checkbox" role="switch" id="live">
+        </label>
+      </div>
+      <textarea id="input" placeholder="Type or paste text" spellcheck="false" autocapitalize="off" autocomplete="off" autofocus></textarea>
+    </div>
+
+    <div class="actions">
+      <div class="group" data-tone="teal" role="group" aria-labelledby="group-teal">
+        <h2 id="group-teal">URL</h2>
+        <div class="pair">
+          <button type="button" data-action="urlEncode" aria-label="URL encode">Encode</button>
+          <button type="button" data-action="urlDecode" aria-label="URL decode">Decode</button>
+        </div>
+      </div>
+      <div class="group" data-tone="blue" role="group" aria-labelledby="group-blue">
+        <h2 id="group-blue">Base64</h2>
+        <div class="pair">
+          <button type="button" data-action="base64Encode" aria-label="Base64 encode">Encode</button>
+          <button type="button" data-action="base64Decode" aria-label="Base64 decode">Decode</button>
+        </div>
+      </div>
+      <div class="group" data-tone="amber" role="group" aria-labelledby="group-amber">
+        <h2 id="group-amber">HTML</h2>
+        <div class="pair">
+          <button type="button" data-action="htmlEncode" aria-label="HTML encode">Encode</button>
+          <button type="button" data-action="htmlDecode" aria-label="HTML decode">Decode</button>
+        </div>
+      </div>
+      <div class="group" data-tone="violet" role="group" aria-labelledby="group-violet">
+        <h2 id="group-violet">JSON</h2>
+        <div class="pair">
+          <button type="button" data-action="jsonFormat" aria-label="JSON format">Format</button>
+          <button type="button" data-action="jsonMinify" aria-label="JSON minify">Minify</button>
+        </div>
+      </div>
+      <div class="group" data-tone="orange" role="group" aria-labelledby="group-orange">
+        <h2 id="group-orange">SQL</h2>
+        <div class="pair">
+          <button type="button" data-action="sqlFormat" aria-label="SQL format">Format</button>
+        </div>
+      </div>
+      <div class="group" data-tone="green" role="group" aria-labelledby="group-green">
+        <h2 id="group-green">JWT</h2>
+        <div class="pair">
+          <button type="button" data-action="jwtDecode" aria-label="JWT decode">Decode</button>
+        </div>
+      </div>
+      <div class="group wide" data-tone="rose" role="group" aria-labelledby="group-rose">
+        <h2 id="group-rose">Change case</h2>
+        <div class="set">
+          <button type="button" data-action="capitalize">Capitalize Words</button>
+          <button type="button" data-action="sentenceCase">Sentence case</button>
+          <button type="button" data-action="upperCase">UPPER CASE</button>
+          <button type="button" data-action="lowerCase">lower case</button>
+          <button type="button" data-action="swapCase">sWAP cASE</button>
+          <button type="button" data-action="camelCase">camelCase</button>
+          <button type="button" data-action="pascalCase">PascalCase</button>
+          <button type="button" data-action="snakeCase">snake_case</button>
+          <button type="button" data-action="kebabCase">kebab-case</button>
+          <button type="button" data-action="constantCase">CONSTANT_CASE</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field result" data-tone="teal">
+      <div class="field-head">
+        <label for="output">Output</label>
+        <button type="button" id="reuse" disabled>Use as input</button>
+        <button type="button" id="copy" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+          Copy
+        </button>
+      </div>
+      <textarea id="output" readonly spellcheck="false"></textarea>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
